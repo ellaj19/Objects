@@ -168,7 +168,7 @@ function inject() {
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
       "beforeend",
-      `<div class="box" data-item="${item.id}">
+      `<div class="box" data-item="${item.id}" data-category="${item.sort}">
           <h2 class="box-title">${item.name}</h2>
           <img class="box-img" src="images/${item.img}.jpg" alt="" />
           <p id="price">$${item.price}</p>
@@ -216,7 +216,22 @@ function addtoCart(item) {
   );
 }
 
-function filter() {
-  const system = document.getElementById("filter");
-  system.forEach((button) => button.addEventListener("click", function () {}));
+const system = document.querySelectorAll(".filter");
+system.forEach((button) =>
+  button.addEventListener("click", function () {
+    let filter = null;
+    console.log("filtered");
+    filterByCat(filter);
+  }),
+);
+
+function filterByCat(category) {
+  document.querySelectorAll(".box").forEach((box) => {
+    let boxCat = box.getAttribute("data-category");
+    if (boxCat === category) {
+      box.style.display = "flex";
+    } else {
+      box.style.display = "none";
+    }
+  });
 }
