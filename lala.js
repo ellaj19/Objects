@@ -189,7 +189,6 @@ function inject() {
 const button = document.getElementById("shop");
 button.addEventListener("click", function () {
   console.log("clicked");
-  /* console.log(event.target.closest(".card").getAttribute("data-item")); */
   inject();
 });
 
@@ -207,20 +206,20 @@ function addtoCart(item) {
     total += cart[item.id].price;
     shop.insertAdjacentHTML(
       "beforeend",
-      `<ol>${item.name}        ${item.price}</ol>`,
+      `<div class = "cart-items">${item.name}        ${item.price}</div>`,
     );
   }
   shop.insertAdjacentHTML(
     "beforeend",
-    `<ol id = "${item.id}qty">quantity: ${item.qty}</ol>`,
+    `<div id = "${item.id}qty">quantity: ${item.qty}</div>`,
   );
 }
 
 const system = document.querySelectorAll(".filter");
 system.forEach((button) =>
-  button.addEventListener("click", function () {
-    let filter = null;
-    console.log("filtered");
+  button.addEventListener("click", function (event) {
+    let filter = event.target.closest(".filter").getAttribute("data-item");
+    console.log(filter);
     filterByCat(filter);
   }),
 );

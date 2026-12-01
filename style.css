@@ -159,7 +159,6 @@ body {
  .cart {
    display: flex;
    flex-direction: column;
-   flex-wrap: wrap;
    background-color: rgb(136, 109, 87);
    width: 85%;
    justify-self: center;
@@ -175,6 +174,15 @@ body {
  /* #test {
     background-color: papayawhip;
  } */
+
+ .cart-items {
+   width: 5rem;
+   height: 5rem;
+   display: flex;
+   flex-direction: column;
+ }
+
+
 
 
 
