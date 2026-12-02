@@ -173,6 +173,7 @@ function inject() {
           <img class="box-img" src="images/${item.img}.jpg" alt="" />
           <p id="price">$${item.price}</p>
           <button class="cookie">add to cart!</button>
+          <button class="nocookie">remove from cart!</button>
         </div> `,
     );
   }
@@ -182,6 +183,14 @@ function inject() {
       let cookie = event.target.closest(".box").getAttribute("data-item");
       console.log(cookie);
       addtoCart(array.find((item) => item.id === cookie));
+    }),
+  );
+  const nocookies = document.querySelectorAll(".nocookie");
+  nocookies.forEach((button) =>
+    button.addEventListener("click", function (event) {
+      let nonocookie = event.target.closest(".box").getAttribute("data-item");
+      console.log(nonocookie);
+      removefromCart(array.find((item) => item.id === nonocookie));
     }),
   );
 }
@@ -194,20 +203,44 @@ button.addEventListener("click", function () {
 
 function addtoCart(item) {
   let total = 0;
+  let amount = array[item.quantity];
   const shop = document.querySelector(".cart");
+  if (array[item.quantity] > 0) {
+    if (cart[item.id]) {
+      cart[item.id].qty++;
+      total += cart[item.id].price;
+      amount--;
+      let quantity = document.getElementById(`${item.id}qty`);
+      quantity.remove();
+    } else {
+      cart[item.id] = item;
+      cart[item.id].qty = 1;
+      total += cart[item.id].price;
+      amount--;
+    }
+    shop.insertAdjacentHTML(
+      "beforeend",
+      `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
+    );
+  } else {
+    console.log("out of stock");
+  }
+}
+
+function removefromCart(item) {
+  const shop = document.querySelector(".cart");
+  let total = 0;
   if (cart[item.id]) {
-    cart[item.id].qty++;
-    total += cart[item.id].price;
+    cart[item.id].qty--;
+    total -= cart[item.id].price;
     let quantity = document.getElementById(`${item.id}qty`);
     quantity.remove();
   } else {
     cart[item.id] = item;
-    cart[item.id].qty = 1;
-    total += cart[item.id].price;
-    shop.insertAdjacentHTML(
-      "beforeend",
-      `<div class = "cart-items">${item.name}        ${item.price}</div>`,
-    );
+    cart[item.id].qty = 0;
+    total -= cart[item.id].price;
+    shop.removeAdjacentHTML(`${item.id}`);
+    shop.removeAdjacentHTML(`${item.id}qty`);
   }
   shop.insertAdjacentHTML(
     "beforeend",
