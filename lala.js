@@ -275,5 +275,23 @@ function displaytotal() {
       "beforeend",
       `<div id = "total-price">total: ${cartTotal.toFixed(2)}</div>`,
     );
-    totalamount.remove(); 
+    totalamount.remove();
+}
+
+const discount = document.getElementById("discounts");
+system.forEach((button) =>
+  null
+)
+
+function couponcodes(coupon) {
+  if (
+    coupon === "bigfatcookies" ||
+    coupon === "COOKIES" ||
+    coupon === "aaghhhh"
+  ) {
+    console.log("10% off");
+    cartTotal = (cartTotal * 0.9).toFixed(2);
+  } else {
+    console.log("invalid coupon code");
+  }
 }
