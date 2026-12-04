@@ -206,25 +206,25 @@ button.addEventListener("click", function () {
 function addtoCart(item) {
   let amount = array[item.quantity];
   const shop = document.querySelector(".cart");
-/*   if (array[item.quantity] > 0) { */
-    if (cart[item.id]) {
-      cart[item.id].qty++;
-      cartTotal += cart[item.id].price;
-      amount--;
-      let quantity = document.getElementById(`${item.id}qty`);
-      quantity.remove();
-    } else {
-      cart[item.id] = item;
-      cart[item.id].qty = 1;
-      cartTotal += cart[item.id].price;
-      amount--;
-    }
-    shop.insertAdjacentHTML(
-      "beforeend",
-      `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
-    );
+  /*   if (array[item.quantity] > 0) { */
+  if (cart[item.id]) {
+    cart[item.id].qty++;
+    cartTotal += cart[item.id].price;
+    amount--;
+    let quantity = document.getElementById(`${item.id}qty`);
+    quantity.remove();
+  } else {
+    cart[item.id] = item;
+    cart[item.id].qty = 1;
+    cartTotal += cart[item.id].price;
+    amount--;
+  }
+  shop.insertAdjacentHTML(
+    "beforeend",
+    `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
+  );
   /* }  */
-    displaytotal();
+  displaytotal();
 }
 
 function removefromCart(item) {
@@ -270,18 +270,23 @@ function filterByCat(category) {
 
 function displaytotal() {
   const shop = document.querySelector(".cart");
-  let totalamount = document.getElementById("total-price")
+  let totalamount = document.getElementById("total-price");
   shop.insertAdjacentHTML(
-      "beforeend",
-      `<div id = "total-price">total: ${cartTotal.toFixed(2)}</div>`,
-    );
-    totalamount.remove();
+    "beforeend",
+    `<div id = "total-price">total: ${cartTotal.toFixed(2)}</div>`,
+  );
+  totalamount.remove();
 }
 
-const discount = document.getElementById("discounts");
-system.forEach((button) =>
-  null
-)
+const discount = document.querySelector("form");
+
+discount.addEventListener("submit", function (event) {
+  event.preventDefault();
+  let coupon = document.getElementById("coupon");
+  couponcodes(coupon.value);
+  console.log(coupon);
+  displaytotal();
+});
 
 function couponcodes(coupon) {
   if (
@@ -291,6 +296,7 @@ function couponcodes(coupon) {
   ) {
     console.log("10% off");
     cartTotal = (cartTotal * 0.9).toFixed(2);
+    console.log(cartTotal);
   } else {
     console.log("invalid coupon code");
   }
