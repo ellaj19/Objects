@@ -51,13 +51,21 @@ body {
    }
 
    .btn {
-      display: inline-block;
+      justify-self: center;
 /*       padding: 1.4rem 3.2rem; */
       font-size: 2rem;
       text-decoration: none;
       border-radius: 5rem;
+      padding: 2rem;
       color: white;
       background-color: rgb(138, 124, 109);
+   }
+
+   .checkout {
+      justify-self: center;
+      justify-content: center;
+      display: flex;
+      height: 6rem;
    }
 
 
@@ -161,8 +169,10 @@ body {
    flex-direction: column;
    background-color: rgb(136, 109, 87);
    width: 85%;
+   height: auto;
    justify-self: center;
    border-radius: 2rem;
+   padding: 1.5rem;
  }
 
  .cart-title {
@@ -176,13 +186,38 @@ body {
  } */
 
  .cart-items {
-   width: 5rem;
-   height: 5rem;
+   width: 85%;
+   height: 1.5rem;
+   font-size: 1.5rem;
    display: flex;
    flex-direction: column;
+   margin: 0rem;
+   border: 0rem;
+   padding: 0.25rem;
  }
 
+ #total {
+   width: 85%;
+   height: 3rem;
+   background-color: rgb(117, 89, 70);
+   border-radius: 2rem;
+   font-size: 2.5rem;
+   font-weight: 500;
+   justify-self: center;
+   display: flex;
+   flex-direction: row;
+   padding: 1.5rem;
+ }
 
+ #total-price {
+   font-size: 2.5rem;
+   font-weight: 500;
+ }
+
+ #codes {
+   font-size: 1.5rem;
+   padding: 1rem;
+ }
 
 
 
