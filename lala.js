@@ -306,7 +306,7 @@ function couponcodes(coupon) {
   if (
     coupon === "bigfatcookies" && couponquantity === 0 ||
     coupon === "COOKIES" && couponquantity === 0 ||
-    coupon === "aaghhhh" && couponquantity === 0
+    coupon === "aaghhh" && couponquantity === 0
   ) {
     console.log("10% off");
     cartTotal = (cartTotal * 0.9);
