@@ -206,24 +206,30 @@ button.addEventListener("click", function () {
 function addtoCart(item) {
   let amount = array[item.quantity];
   const shop = document.querySelector(".cart");
-  /*   if (array[item.quantity] > 0) { */
-  if (cart[item.id]) {
-    cart[item.id].qty++;
-    cartTotal += cart[item.id].price;
-    amount--;
-    let quantity = document.getElementById(`${item.id}qty`);
-    quantity.remove();
-  } else {
-    cart[item.id] = item;
-    cart[item.id].qty = 1;
-    cartTotal += cart[item.id].price;
-    amount--;
-  }
-  shop.insertAdjacentHTML(
-    "beforeend",
-    `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
-  );
-  /* }  */
+  if (item.quantity > 0) { 
+    if (cart[item.id]) {
+      if (cart[item.id].qty < Number(item.quantity)) {
+        cart[item.id].qty++;
+        cartTotal += cart[item.id].price;
+        amount--;
+        let quantity = document.getElementById(`${item.id}qty`);
+        quantity.remove();
+      } else {
+        console.log("out of stock")
+        let quantity = document.getElementById(`${item.id}qty`);
+        quantity.remove();
+      }
+    } else {
+      cart[item.id] = item;
+      cart[item.id].qty = 1;
+      cartTotal += cart[item.id].price;
+      amount--;
+    }
+    shop.insertAdjacentHTML(
+      "beforeend",
+      `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
+    );
+  }  
   displaytotal();
 }
 
@@ -234,17 +240,20 @@ function removefromCart(item) {
     cartTotal -= cart[item.id].price;
     let quantity = document.getElementById(`${item.id}qty`);
     quantity.remove();
-    shop.insertAdjacentHTML(
-      "beforeend",
-      `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
-    );
-  } else {
-    cart[item.id] = item;
-    cart[item.id].qty = 0;
-    cartTotal -= cart[item.id].price;
-    let quantity = document.getElementById(`${item.id}qty`);
-    quantity.remove();
-  }
+    if (cart[item.id].qty > 0) {
+      shop.insertAdjacentHTML(
+        "beforeend",
+        `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
+      );
+    } else {
+      /* let quantity = document.getElementById(`${item.id}qty`); */
+      quantity.remove();
+      /* cart[item.id] = item;
+      cart[item.id].qty = 0; */
+      /* cartTotal -= cart[item.id].price; */
+      delete cart[item.id];
+    }
+  } 
   displaytotal();
 }
 
@@ -269,13 +278,13 @@ function filterByCat(category) {
 }
 
 function displaytotal() {
-  const shop = document.querySelector(".cart");
+  let total = document.getElementById("total");
   let totalamount = document.getElementById("total-price");
-  shop.insertAdjacentHTML(
-    "beforeend",
-    `<div id = "total-price">total: ${cartTotal.toFixed(2)}</div>`,
-  );
   totalamount.remove();
+  total.insertAdjacentHTML(
+    "beforeend",
+    `<p id = "total-price">$${cartTotal.toFixed(2)}</p>`,
+  );
 }
 
 const discount = document.querySelector("form");
@@ -289,15 +298,23 @@ discount.addEventListener("submit", function (event) {
 });
 
 function couponcodes(coupon) {
-  if (
-    coupon === "bigfatcookies" ||
-    coupon === "COOKIES" ||
-    coupon === "aaghhhh"
-  ) {
-    console.log("10% off");
-    cartTotal = (cartTotal * 0.9).toFixed(2);
-    console.log(cartTotal);
+  let couponquantity = 0
+  if (couponquantity <= 1) {
+    if (
+      coupon === "bigfatcookies" ||
+      coupon === "COOKIES" ||
+      coupon === "aaghhhh"
+    ) {
+      console.log("10% off");
+      cartTotal = (cartTotal * 0.9);
+      console.log(cartTotal);
+      couponquantity += 1
+    } else {
+      console.log("invalid coupon code");
+    }
   } else {
-    console.log("invalid coupon code");
+    console.log("no more codes available greedy bum")
   }
+
+
 }
