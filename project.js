@@ -179,6 +179,8 @@ function inject() {
         </div> `,
     );
   }
+  let shopping = document.getElementById("shop");
+  shopping.style.display = "none";
   const cookies = document.querySelectorAll(".cookie");
   cookies.forEach((button) =>
     button.addEventListener("click", function (event) {
@@ -195,6 +197,7 @@ function inject() {
       removefromCart(array.find((item) => item.id === nonocookie));
     }),
   );
+  
 }
 
 const button = document.getElementById("shop");
@@ -206,24 +209,30 @@ button.addEventListener("click", function () {
 function addtoCart(item) {
   let amount = array[item.quantity];
   const shop = document.querySelector(".cart");
-  /*   if (array[item.quantity] > 0) { */
-  if (cart[item.id]) {
-    cart[item.id].qty++;
-    cartTotal += cart[item.id].price;
-    amount--;
-    let quantity = document.getElementById(`${item.id}qty`);
-    quantity.remove();
-  } else {
-    cart[item.id] = item;
-    cart[item.id].qty = 1;
-    cartTotal += cart[item.id].price;
-    amount--;
-  }
-  shop.insertAdjacentHTML(
-    "beforeend",
-    `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
-  );
-  /* }  */
+  if (item.quantity > 0) { 
+    if (cart[item.id]) {
+      if (cart[item.id].qty < Number(item.quantity)) {
+        cart[item.id].qty++;
+        cartTotal += cart[item.id].price;
+        amount--;
+        let quantity = document.getElementById(`${item.id}qty`);
+        quantity.remove();
+      } else {
+        console.log("out of stock")
+        let quantity = document.getElementById(`${item.id}qty`);
+        quantity.remove();
+      }
+    } else {
+      cart[item.id] = item;
+      cart[item.id].qty = 1;
+      cartTotal += cart[item.id].price;
+      amount--;
+    }
+    shop.insertAdjacentHTML(
+      "beforeend",
+      `<div class = "cart-items" id = "${item.id}qty">Name: ${item.name} ($${item.price}) x ${item.qty}</div>`,
+    );
+  }  
   displaytotal();
 }
 
@@ -234,17 +243,20 @@ function removefromCart(item) {
     cartTotal -= cart[item.id].price;
     let quantity = document.getElementById(`${item.id}qty`);
     quantity.remove();
-    shop.insertAdjacentHTML(
-      "beforeend",
-      `<div id = "${item.id}qty">${item.name}  ${item.price} quantity: ${item.qty}</div>`,
-    );
-  } else {
-    cart[item.id] = item;
-    cart[item.id].qty = 0;
-    cartTotal -= cart[item.id].price;
-    let quantity = document.getElementById(`${item.id}qty`);
-    quantity.remove();
-  }
+    if (cart[item.id].qty > 0) {
+      shop.insertAdjacentHTML(
+        "beforeend",
+        `<div class = "cart-items" id = "${item.id}qty">Name: ${item.name} ($${item.price}) x ${item.qty}</div>`,
+      );
+    } else {
+      /* let quantity = document.getElementById(`${item.id}qty`); */
+      quantity.remove();
+      /* cart[item.id] = item;
+      cart[item.id].qty = 0; */
+      /* cartTotal -= cart[item.id].price; */
+      delete cart[item.id];
+    }
+  } 
   displaytotal();
 }
 
@@ -269,13 +281,13 @@ function filterByCat(category) {
 }
 
 function displaytotal() {
-  const shop = document.querySelector(".cart");
+  let total = document.getElementById("total");
   let totalamount = document.getElementById("total-price");
-  shop.insertAdjacentHTML(
-    "beforeend",
-    `<div id = "total-price">total: ${cartTotal.toFixed(2)}</div>`,
-  );
   totalamount.remove();
+  total.insertAdjacentHTML(
+    "beforeend",
+    `<p id = "total-price">$${cartTotal.toFixed(2)}</p>`,
+  );
 }
 
 const discount = document.querySelector("form");
@@ -288,16 +300,19 @@ discount.addEventListener("submit", function (event) {
   displaytotal();
 });
 
+let couponquantity = 0
+
 function couponcodes(coupon) {
   if (
-    coupon === "bigfatcookies" ||
-    coupon === "COOKIES" ||
-    coupon === "aaghhhh"
+    coupon === "bigfatcookies" && couponquantity === 0 ||
+    coupon === "COOKIES" && couponquantity === 0 ||
+    coupon === "aaghhh" && couponquantity === 0
   ) {
     console.log("10% off");
-    cartTotal = (cartTotal * 0.9).toFixed(2);
+    cartTotal = (cartTotal * 0.9);
     console.log(cartTotal);
+    couponquantity += 1;
   } else {
-    console.log("invalid coupon code");
+    console.log("invalid coupon code or no more coupons available haha what a loser");
   }
 }

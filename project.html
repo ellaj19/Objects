@@ -3,7 +3,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>guh</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Libertinus+Mono&display=swap');
     </style>
@@ -13,7 +13,7 @@
     <section class="hero">
         <div class="hero-content">
             <h1>Cookie Box</h1>
-            <p>i love to bake cookies in my free time. here's a list of my best cookies. </p>
+            <p>today's promo codes: COOKIES, bigfatcookies, aaghhh</p>
             <button id="shop">shop now</button>
             <button class="filter" data-item="sugar">filter sugar</button>
             <button class="filter" data-item="fruity">filter fruity</button>
@@ -21,28 +21,19 @@
         </div>
     </section >
     <section class="container">
-        <!-- <div class="box">
-            <h2 class="box-title">Chocolate Chip Cookies</h2>
-            <img 
-            class="box-img" 
-            src="ccc.jpg" 
-            alt="blah blajh">
-            <a href="https://joyfoodsunshine.com/the-most-amazing-chocolate-chip-cookies/" class="btn">find recipe</a>
-        </div>
-\ -->
     </section>
     <div class="cart">
         <h2 class="cart-title">Cart</h2>
-        <ol>
-
-        </ol>
+        <form id="codes" action="">
+            <label id = "codes" for="coupon">Coupon Code:</label>
+            <input type="text" name="coupon" id="coupon" />
+        </form>
     </div>
-    <form action="">
-      <label for="coupon">Coupon Code</label>
-      <input type="text" name="coupon" id="coupon" />
-      <button id = "discounts" type="submit">Submit Code</button>
-    </form>
-    <script src="lala.js"></script>
+    <div id="total">
+        Total: <div id="total-price"></div>
+    </div>
+    <div class="checkout"><a href="https://i.pinimg.com/736x/df/59/9b/df599b49dc4e51f5d26123608cf90707.jpg" class="btn">checkout</a></div>
+    <script src="project.js"></script>
 </body>
 </html>
 
