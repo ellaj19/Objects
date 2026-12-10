@@ -29,3 +29,24 @@ decToBinary(6);
 let x = [1, 2, 6, 9, 5];
 let y = [1, 6, 3, 8];
 let z = [];
+
+/* x.forEach((el) => z.push(x)); */
+
+z = [...x]; // spread operator
+y.forEach((el) => {
+  if (!z.includes(el)) {
+    z.push(el);
+  }
+});
+
+/* y.forEach((el) => {
+  for (let i = 0; i < z.length; i++) {
+    if (z[i] !== el) {
+      z.push(el);
+    }
+  }
+}); */
+
+console.log(z);
+z = new Set(x, y);
+console.log(z);
