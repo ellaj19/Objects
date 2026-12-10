@@ -12,26 +12,20 @@ function binaryToDec(x) {
   console.log(dec);
 }
 
+decToBinary(5);
+
 function decToBinary(x) {
-  let place = 0;
-  let decimal = 0;
   let binary = "";
-  let i = 0;
-  let num = x;
   while (x > 0) {
-    i++;
-    let dec = 0;
-    place = x.length - i - 1;
-    decimal = 2 ** place;
-    dec += x[i] * decimal;
-    if (x - dec >= 0) {
-      binary += "1";
-    } else {
-      binary += "0";
-    }
+    binary += x % 2;
+    x = Math.floor(x / 2);
   }
 
   console.log(binary);
 }
 
-decToBinary(34);
+decToBinary(6);
+
+let x = [1, 2, 6, 9, 5];
+let y = [1, 6, 3, 8];
+let z = [];
